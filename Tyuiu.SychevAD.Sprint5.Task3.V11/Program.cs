@@ -1,10 +1,39 @@
-﻿namespace Tyuiu.SychevAD.Sprint5.Task3.V11
+﻿using Tyuiu.SychevAD.Sprint5.Task3.V11.Lib;
+using System;
+
+namespace Tyuiu.SychevAD.Sprint5.Task3.V11
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            DataService ds = new DataService();
+            Console.Title = "Спринт #5 | Выполнил: Сычев А. Д. | АСОиУб-24-1";
+            Console.WriteLine("***************************************************************************");
+            Console.WriteLine("* Спринт #5                                                               *");
+            Console.WriteLine("* Тема: Класс File. Запись структурированных данных в текстовый файл      *");
+            Console.WriteLine("* Задание #3                                                              *");
+            Console.WriteLine("* Вариант #11                                                             *");
+            Console.WriteLine("* Выполнил: Сычев Александр Дмитриевич | АСОиУб-24-1                      *");
+            Console.WriteLine("***************************************************************************");
+            Console.WriteLine("* УСЛОВИЕ:                                                                *");
+            Console.WriteLine("* Дано выражение y = (4-x^3)/x^2, вычислить его значение при x = 3,       *");
+            Console.WriteLine("* результат сохранить в текстовый файл OutPutFileTask3.txt и              *");
+            Console.WriteLine("* вывести на консоль. Округлить до трёх знаков после запятой.             *");
+            Console.WriteLine("***************************************************************************");
+            Console.WriteLine("* ИСХОДНЫЕ ДАННЫЕ:                                                        *");
+            Console.WriteLine("***************************************************************************");
+            int x = 3;
+            Console.WriteLine("X = " + x);
+            Console.WriteLine("***************************************************************************");
+            Console.WriteLine("* РЕЗУЛЬТАТ:                                                              *");
+            Console.WriteLine("***************************************************************************");
+            string res = ds.SaveToFileTextData(x);
+            Console.WriteLine("Файл: " + res);
+            Console.WriteLine("Создан!");
+            double y = Math.Round((4 - Math.Pow(x, 3)) / (Math.Pow(x, 2)), 3);
+            Console.WriteLine("y = " + y);
+            Console.ReadLine();
         }
     }
 }
