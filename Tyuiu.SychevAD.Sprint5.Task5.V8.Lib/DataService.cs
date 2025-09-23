@@ -1,7 +1,6 @@
 ﻿using tyuiu.cources.programming.interfaces.Sprint5;
 using System;
 using System.IO;
-using System.Globalization;
 
 namespace Tyuiu.SychevAD.Sprint5.Task5.V8.Lib
 {
@@ -9,31 +8,17 @@ namespace Tyuiu.SychevAD.Sprint5.Task5.V8.Lib
     {
         public double LoadFromDataFile(string path)
         {
-            double minValue = double.MaxValue;
-            bool found = false;
-
+            double res = 1000;
             using (StreamReader reader = new StreamReader(path))
             {
                 string line;
                 while ((line = reader.ReadLine()) != null)
                 {
-                    line = line.Trim();
-                    if (string.IsNullOrEmpty(line)) continue;
-
-                    if (double.TryParse(line, NumberStyles.Any, CultureInfo.InvariantCulture, out double number))
-                    {
-                        minValue = Math.Min(number, minValue);
-                        found = true;
-                    }
+                    line = line.Replace(".", ",");
+                    res = Math.Min(Convert.ToDouble(line), res);
                 }
             }
-
-            if (!found)
-            {
-                throw new Exception("Файл не содержит вещественных чисел");
-            }
-
-            return Math.Round(minValue, 3);
+            return res;
         }
     }
 }
