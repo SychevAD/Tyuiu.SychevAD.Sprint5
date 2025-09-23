@@ -8,38 +8,57 @@ namespace Tyuiu.SychevAD.Sprint5.Task4.V30.Test
     public class DataServiceTest
     {
         [TestMethod]
+        public void FileExists()
+        {
+            string path = @"C:\DataSprint5\InPutDataFileTask4V30.txt";
+            FileInfo fileInfo = new FileInfo(path);
+            bool exists = fileInfo.Exists;
+            Assert.IsTrue(exists);
+        }
+
+        [TestMethod]
         public void ValidLoadFromDataFile()
         {
             DataService ds = new DataService();
 
-            // Создаем временный файл с тестовыми данными
-            string path = @"C:\Users\cool2\Source\Repos\Tyuiu.SychevAD.Sprint5\Tyuiu.SychevAD.Sprint5.Task4.V30.Lib\bin\Debug\InPutDataFileTask4V0.txt";
-
-            // Если папка не существует - создаем
+            // Создаем тестовый файл если его нет
+            string path = @"C:\DataSprint5\InPutDataFileTask4V30.txt";
             Directory.CreateDirectory(Path.GetDirectoryName(path));
-
-            // Записываем тестовое значение в файл
-            File.WriteAllText(path, "3.5");
+            File.WriteAllText(path, "2.5");
 
             double result = ds.LoadFromDataFile(path);
-            double wait = Math.Round((Math.Pow(3.5, 3) - Math.Tan(3.5)) + 2.03 * 3.5, 3);
+            double expected = Math.Round((Math.Pow(2.5, 3) - Math.Tan(2.5)) + 2.03 * 2.5, 3);
 
-            Assert.AreEqual(wait, result);
+            Assert.AreEqual(expected, result, 0.001);
         }
 
         [TestMethod]
-        public void CheckCalculation()
+        public void CheckCalculationWithDifferentValues()
         {
             DataService ds = new DataService();
 
-            string path = @"C:\Users\cool2\Source\Repos\Tyuiu.SychevAD.Sprint5\Tyuiu.SychevAD.Sprint5.Task4.V30.Lib\bin\Debug\DataSprint5\test.txt";
+            string path = @"C:\DataSprint5\test_calc.txt";
             Directory.CreateDirectory(Path.GetDirectoryName(path));
-            File.WriteAllText(path, "2.0");
 
-            double result = ds.LoadFromDataFile(path);
-            double expected = Math.Round((8 - Math.Tan(2.0)) + 2.03 * 2.0, 3);
+            // Тест 1: x = 1.0
+            File.WriteAllText(path, "1.0");
+            double result1 = ds.LoadFromDataFile(path);
+            double expected1 = Math.Round((1 - Math.Tan(1.0)) + 2.03 * 1.0, 3);
+            Assert.AreEqual(expected1, result1, 0.001);
 
-            Assert.AreEqual(expected, result, 0.001);
+            // Тест 2: x = 0.5
+            File.WriteAllText(path, "0.5");
+            double result2 = ds.LoadFromDataFile(path);
+            double expected2 = Math.Round((0.125 - Math.Tan(0.5)) + 2.03 * 0.5, 3);
+            Assert.AreEqual(expected2, result2, 0.001);
+        }
+
+        [TestMethod]
+        [ExpectedException(typeof(FileNotFoundException))]
+        public void FileNotFoundThrowsException()
+        {
+            DataService ds = new DataService();
+            ds.LoadFromDataFile(@"C:\NonExistentFolder\nonexistent.txt");
         }
     }
 }
